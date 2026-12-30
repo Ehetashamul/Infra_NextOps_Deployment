@@ -7,8 +7,8 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name  = "rg-devopsinsiders"
-    storage_account_name = "distore758432"
+    resource_group_name  = "rg-haque"
+    storage_account_name = "storagehaque"
     container_name       = "qa-tfstate"
     key                  = "terraform.tfstate"
   }

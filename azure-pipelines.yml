@@ -172,9 +172,9 @@ stages:
               provider: azurerm
               command: init
               workingDirectory: $(Build.SourcesDirectory)/environments/${{ parameters.environment }}
-              backendServiceArm: "VistaraTechnologies/NextOps"
-              backendAzureRmResourceGroupName: rg-devopsinsiders
-              backendAzureRmStorageAccountName: distore758432
+              backendServiceArm: "haque-nextops-srv"
+              backendAzureRmResourceGroupName: rg-haque
+              backendAzureRmStorageAccountName: storagehaque
               backendAzureRmContainerName: ${{ parameters.environment }}-tfstate
               backendAzureRmKey: terraform.tfstate
 
@@ -200,9 +200,9 @@ stages:
               provider: azurerm
               command: init
               workingDirectory: $(Build.SourcesDirectory)/environments/${{ parameters.environment }}
-              backendServiceArm: "VistaraTechnologies/NextOps"
-              backendAzureRmResourceGroupName: rg-devopsinsiders
-              backendAzureRmStorageAccountName: distore758432
+              backendServiceArm: "haque-nextops-srv"
+              backendAzureRmResourceGroupName: rg-haque
+              backendAzureRmStorageAccountName: storagehaque
               backendAzureRmContainerName: ${{ parameters.environment }}-tfstate
               backendAzureRmKey: terraform.tfstate
 
@@ -219,7 +219,7 @@ stages:
               provider: azurerm
               command: plan
               workingDirectory: $(Build.SourcesDirectory)/environments/${{ parameters.environment }}
-              environmentServiceNameAzureRM: "VistaraTechnologies/NextOps"
+              environmentServiceNameAzureRM: "haque-nextops-srv"
               commandOptions: "-input=false -out=$(Pipeline.Workspace)/tfplan"
 
           - task: PublishPipelineArtifact@1
@@ -271,9 +271,9 @@ stages:
               provider: azurerm
               command: init
               workingDirectory: $(Build.SourcesDirectory)/environments/${{ parameters.environment }}
-              backendServiceArm: "VistaraTechnologies/NextOps"
-              backendAzureRmResourceGroupName: rg-devopsinsiders
-              backendAzureRmStorageAccountName: distore758432
+              backendServiceArm: "haque-nextops-srv"
+              backendAzureRmResourceGroupName: rg-haque
+              backendAzureRmStorageAccountName: storagehaque
               backendAzureRmContainerName: ${{ parameters.environment }}-tfstate
               backendAzureRmKey: terraform.tfstate
 
@@ -283,5 +283,5 @@ stages:
               provider: azurerm
               command: apply
               workingDirectory: $(Build.SourcesDirectory)/environments/${{ parameters.environment }}
-              environmentServiceNameAzureRM: "VistaraTechnologies/NextOps"
+              environmentServiceNameAzureRM: "haque-nextops-srv"
               commandOptions: "-input=false -auto-approve $(Pipeline.Workspace)/terraform-plan/tfplan"
